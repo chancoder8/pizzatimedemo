@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Casual IO Game</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0f1220;
+        color: #e6e6e6;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      #ui {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      input {
+        background: #1a2036;
+        color: #e6e6e6;
+        border: 1px solid #2b3354;
+        padding: 6px 8px;
+        border-radius: 6px;
+      }
+      button {
+        background: #2b3354;
+        color: #e6e6e6;
+        border: 1px solid #3a4572;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      canvas {
+        display: block;
+        margin: 0 auto;
+        background: #0b0f1c;
+        outline: 1px solid #1f2540;
+      }
+      .tag {
+        position: absolute;
+        color: #fff;
+        font-size: 12px;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <canvas
+        id="minimap"
+        width="200"
+        height="120"
+        style="
+          background: #0b0f1c;
+          outline: 1px solid #1f2540;
+          border-radius: 6px;
+        "
+      ></canvas>
+      <input id="name" placeholder="Enter name" maxlength="12" />
+      <button id="save">Save</button>
+      <span id="players">Players: 0</span>
+      <span id="ping" style="opacity: 0.8">Ping: -- ms</span>
+    </div>
+    <canvas id="game" width="800" height="600"></canvas>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
