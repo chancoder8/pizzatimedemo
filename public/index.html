@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Casual IO Game</title>
+    <title>PIZZA TIME!</title>
     <style>
       html,
       body {
         margin: 0;
         padding: 0;
-        background: #0f1220;
+        background: #1a1f3a;
         color: #e6e6e6;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       }
@@ -41,14 +41,30 @@
       canvas {
         display: block;
         margin: 0 auto;
-        background: #0b0f1c;
-        outline: 1px solid #1f2540;
+        background: #151a2f;
+        outline: 1px solid #2a2f4a;
       }
       .tag {
         position: absolute;
         color: #fff;
         font-size: 12px;
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      }
+      #score-display {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #e6e6e6;
+      }
+      #score-display img {
+        width: 48px;
+        height: 48px;
       }
     </style>
   </head>
@@ -59,8 +75,8 @@
         width="200"
         height="120"
         style="
-          background: #0b0f1c;
-          outline: 1px solid #1f2540;
+          background: #151a2f;
+          outline: 1px solid #2a2f4a;
           border-radius: 6px;
         "
       ></canvas>
@@ -68,6 +84,10 @@
       <button id="save">Save</button>
       <span id="players">Players: 0</span>
       <span id="ping" style="opacity: 0.8">Ping: -- ms</span>
+    </div>
+    <div id="score-display">
+      <span id="score">0</span>
+      <img id="pizza-icon" src="/assets/pizza.png" alt="Pizza" />
     </div>
     <canvas id="game" width="800" height="600"></canvas>
 

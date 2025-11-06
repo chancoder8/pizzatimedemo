@@ -9,6 +9,7 @@
   const saveEl = document.getElementById('save');
   const playersEl = document.getElementById('players');
   const pingEl = document.getElementById('ping');
+  const scoreEl = document.getElementById('score');
 
   let myId = null;
   let players = {}; // id -> player
@@ -69,6 +70,13 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     // Camera centered on my player
     const me = players[myId];
+    // Update score display
+    if (scoreEl && me) {
+      const displayScore = Math.floor(me.score || 0);
+      scoreEl.textContent = displayScore;
+    } else if (scoreEl) {
+      scoreEl.textContent = '0';
+    }
     let camX = me ? me.x - canvas.width / 2 : 0;
     let camY = me ? me.y - canvas.height / 2 : 0;
     if (world && me) {
@@ -82,7 +90,7 @@
     }
 
     // grid in world space (tile size 40)
-    ctx.strokeStyle = '#11162a';
+    ctx.strokeStyle = '#1a2035';
     ctx.lineWidth = 1;
     const tile = 40;
     const startX = Math.floor(camX / tile) * tile;
@@ -102,7 +110,7 @@
 
     // Draw world border
     if (world) {
-      ctx.strokeStyle = '#3a4572';
+      ctx.strokeStyle = '#4a5578';
       ctx.lineWidth = 2;
       const bx = world.padding - camX;
       const by = world.padding - camY;
@@ -155,13 +163,26 @@
         itemImage.naturalWidth > 0
       ) {
         const size = 20; // Food item size (bigger)
+        // Apply white glow effect
+        ctx.save();
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ffffff';
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
         ctx.drawImage(itemImage, sx - size / 2, sy - size / 2, size, size);
+        ctx.restore();
       } else {
-        // Fallback to circle while images load
+        // Fallback to circle while images load with glow
+        ctx.save();
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ffffff';
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
         ctx.beginPath();
         ctx.fillStyle = '#66ff66';
         ctx.arc(sx, sy, 6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       }
     }
 
@@ -243,7 +264,7 @@
 
     // Minimap: full-world when finite, else relative radius
     mctx.clearRect(0, 0, mini.width, mini.height);
-    mctx.fillStyle = '#0b0f1c';
+    mctx.fillStyle = '#151a2f';
     mctx.fillRect(0, 0, mini.width, mini.height);
     if (me) {
       if (world) {
@@ -268,7 +289,7 @@
           mctx.fill();
         }
         // border
-        mctx.strokeStyle = '#333a66';
+        mctx.strokeStyle = '#4a5578';
         mctx.strokeRect(0.5, 0.5, mini.width - 1, mini.height - 1);
       } else {
         const radius = 2000; // fallback relative mode
@@ -302,7 +323,7 @@
         }
 
         // center crosshair
-        mctx.strokeStyle = '#333a66';
+        mctx.strokeStyle = '#4a5578';
         mctx.beginPath();
         mctx.moveTo(mini.width / 2, 0);
         mctx.lineTo(mini.width / 2, mini.height);
